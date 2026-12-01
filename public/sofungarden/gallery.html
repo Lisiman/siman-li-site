@@ -1,0 +1,429 @@
+<!doctype html>
+
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <base href="/sofungarden/">
+  <meta name="description" content="真趣园 So Fun Garden — 苗晶发起的新媒体艺术企划，一座荒诞又充满隐喻的虚拟廟宇。2020">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="author" content="Siman Li 2020">
+  <title>☻ 真趣园画廊 · So Fun Garden Gallery ☰</title>
+  <link rel="canonical" href="https://www.siman.li/sofungarden/gallery">
+  <meta property="og:title" content="真趣园画廊 · So Fun Garden Gallery">
+  <meta property="og:description" content="真趣园 So Fun Garden — 苗晶发起的新媒体艺术企划，一座荒诞又充满隐喻的虚拟廟宇。2020">
+  <meta property="og:url" content="https://www.siman.li/sofungarden/gallery">
+  <meta property="og:image" content="https://www.siman.li/sofungarden/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐲</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+  <link href="css/index.css" rel="stylesheet">
+  <link href="css/panic.css" rel="stylesheet">
+  <link href="css/transitions.css" rel="stylesheet">
+  <script src="js/transitions.js"></script>
+  <style>
+    .galleryPic {
+      transition: 0.3s;
+    }
+
+    /* The Modal (background): covers the whole screen, image centered */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      margin: 0;
+      z-index: 9990;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 48px 72px;
+      background-color: rgba(0, 0, 0, 0.9);
+      cursor: zoom-out;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    /* Modal Content (image): whole image always fits on screen, never cropped */
+    .modal-content {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      min-height: 0;
+      object-fit: contain;
+      cursor: default;
+    }
+
+    /* Caption of Modal Image */
+    #caption {
+      flex: none;
+      text-align: center;
+      color: #ccc;
+    }
+
+    #caption:empty {
+      display: none;
+    }
+
+    /* Add Animation */
+    .modal-content,
+    #caption {
+      animation: zoom 0.6s;
+    }
+
+    @keyframes zoom {
+      from {
+        transform: scale(0)
+      }
+
+      to {
+        transform: scale(1)
+      }
+    }
+
+    /* The Close Button: the same ✕, size and corner as the page's own close icon */
+    .picClose {
+      position: absolute;
+      top: var(--page-top);
+      right: var(--min_space);
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    .picClose svg {
+      display: block;
+      width: auto;
+      height: 2rem;
+      fill: #f1f1f1;
+      transition: fill 0.3s;
+    }
+
+    .picClose:hover svg,
+    .picClose:focus-visible svg {
+      fill: #bbb;
+    }
+
+    @media (max-width: 600px) {
+      .picClose svg { height: 1.5rem; }
+    }
+
+    /* Previous / next arrows */
+    .picArrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 56px;
+      height: 56px;
+      padding: 12px;
+      border: 0;
+      background: none;
+      color: #f1f1f1;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .picArrow svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .picArrow:hover,
+    .picArrow:focus-visible {
+      color: #bbb;
+    }
+
+    .picArrow--prev { left: 8px; }
+    .picArrow--next { right: 8px; }
+
+    @media screen and (max-width: 600px) {
+      .modal { padding: 48px 12px; }
+      .picArrow { width: 44px; height: 44px; padding: 10px; }
+      .picArrow--prev { left: 0; }
+      .picArrow--next { right: 0; }
+    }
+
+    .row {
+      display: -ms-flexbox;
+      /* IE10 */
+      display: flex;
+      -ms-flex-wrap: wrap;
+      /* IE10 */
+      flex-wrap: wrap;
+      padding: 0px 0px;
+    }
+
+    /* Create four equal columns that sits next to each other */
+    .column {
+      -ms-flex: 50%;
+      /* IE10 */
+      flex: 50%;
+      max-width: 50%;
+      padding: 0 10px;
+    }
+
+    .column img {
+      margin-top: 30px;
+      vertical-align: middle;
+      width: 100%;
+      padding: 10px 10px;
+    }
+
+    /* Responsive layout - makes a two column-layout instead of four columns */
+    @media screen and (max-width: 800px) {
+      .column {
+        -ms-flex: 50%;
+        flex: 50%;
+        max-width: 50%;
+      }
+    }
+
+    /* Responsive layout - makes the two columns stack on top of each other instead of next to each other */
+    @media screen and (max-width: 600px) {
+      .column {
+        -ms-flex: 100%;
+        flex: 100%;
+        max-width: 100%;
+      }
+    }
+
+    header #navigation--wrapper {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0;
+    }
+
+    header #main_navigation a {
+      margin-right: var(--min_space);
+      margin-bottom: 1rem;
+    }
+
+    header #social_navigation a+a {
+      margin-left: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .info {
+      color: red;
+    }
+
+    :root {
+      --marquee--font_size: 1rem;
+      --marquee--line_height: 1.75;
+      --marquee--height: calc(var(--marquee--font_size) * var(--marquee--line_height));
+    }
+
+    .marquee--wrapper {
+      position: relative;
+      width: 100%;
+      min-height: var(--marquee--height);
+      height: var(--marquee--height);
+      font-family: var(--font_family--sans_serif);
+      font-size: var(--marquee--font_size);
+      line-height: var(--marquee--line_height);
+      color: white;
+      background-color: var(--ink);
+      box-shadow: 0 0 2px rgba(0, 0, 0, 0.07), 0 0 4px rgba(0, 0, 0, 0.07), 0 0 8px rgba(0, 0, 0, 0.07), 0 0 16px rgba(0, 0, 0, 0.07);
+      overflow: hidden;
+      z-index: 9980;
+    }
+
+    .marquee {
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding-top: 0em;
+      margin-top: -0.1em;
+      padding-left: 0.25em;
+      white-space: nowrap;
+    }
+
+    .marquee--wrapper.fixed {
+      position: fixed;
+      left: 0;
+    }
+
+    .marquee--wrapper.fixed:first-of-type {
+      top: 0;
+      background-color: black;
+      border-bottom: 4px solid white;
+    }
+
+    .marquee--wrapper.fixed:last-of-type {
+      bottom: 0;
+      background-color: black;
+      border-top: 4px solid white;
+    }
+
+    .marquee--wrapper.fixed+header,
+    .marquee--wrapper.fixed+main {
+      margin-top: var(--marquee--height);
+    }
+
+    .marquee--wrapper.fixed~footer {
+      margin-bottom: var(--marquee--height);
+    }
+
+    body {
+      background-color: black;
+    }
+  </style>
+</head>
+
+<body>
+  <aside class="marquee--wrapper fixed" id="topMap">
+    <div class="marquee">SO FUN GARDEN GALLERY 真趣园画廊 +++</div>
+  </aside>
+  <aside class="marquee--wrapper fixed" id="botMap">
+    <div class="marquee">SO FUN GARDEN GALLERY 真趣园画廊 +++</div>
+  </aside>
+  <header class="minimal-back stack">
+    <a class="close" href="/sofungarden" aria-label="回到真趣园首页">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 250 250">
+        <polygon points="154.6,125 250,220.4 220.4,250 125,154.6 29.6,250 0,220.4 95.4,125 0,29.6 29.6,0 125,95.4 220.4,0 250,29.6 " /></svg>
+    </a>
+  </header>
+
+  <!-- The Modal -->
+  <div id="myModal" class="modal">
+    <button class="picClose" type="button" aria-label="关闭">
+      <svg viewBox="0 0 250 250" aria-hidden="true"><polygon points="154.6,125 250,220.4 220.4,250 125,154.6 29.6,250 0,220.4 95.4,125 0,29.6 29.6,0 125,95.4 220.4,0 250,29.6" /></svg>
+    </button>
+    <button class="picArrow picArrow--prev" type="button" aria-label="Previous image">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><polyline points="15,4 7,12 15,20" /></svg>
+    </button>
+    <button class="picArrow picArrow--next" type="button" aria-label="Next image">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><polyline points="9,4 17,12 9,20" /></svg>
+    </button>
+    <img class="modal-content" id="img01" alt="">
+    <div id="caption"></div>
+  </div>
+
+  <main class="stack">
+
+    <h1>真趣园画廊</h1>
+    <!-- Photo Grid -->
+    <article class="students_grid flex_row col_3"></article>
+    <div class="row">
+      <div class="column">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 1" src="img/gallery/1.jpg" width="1978" height="2560" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 2" src="img/gallery/2.jpg" width="1978" height="2560" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 3" src="img/gallery/3.jpg" width="1978" height="2560" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 4" src="img/gallery/9.jpg" width="1920" height="1080" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 5" src="img/gallery/10.jpg" width="1920" height="1080" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 6" src="img/gallery/17.jpg" width="1920" height="1080" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 7" src="img/gallery/18.jpg" width="1920" height="1080" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 8" src="img/gallery/19.jpg" width="1810" height="2560" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 9" src="img/gallery/20.jpg" width="1978" height="2560" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 10" src="img/gallery/23.jpg" width="1400" height="1400" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 11" src="img/gallery/24.jpg" width="1400" height="1400" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 12" src="img/gallery/25.jpg" width="1400" height="1400" style="width:100%;height:auto">
+      </div>
+      <div class="column">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 13" src="img/gallery/4.jpg" width="1080" height="1080" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 14" src="img/gallery/5.jpg" width="1080" height="1080" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 15" src="img/gallery/6.jpg" width="1920" height="1080" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 16" src="img/gallery/7.jpg" width="1920" height="1080" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 17" src="img/gallery/8.jpg" width="1920" height="1080" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 18" src="img/gallery/13.jpg" width="1920" height="1080" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 19" src="img/gallery/11.jpg" width="1920" height="1080" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 20" src="img/gallery/12.jpg" width="1920" height="1080" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 21" src="img/gallery/14.jpg" width="1500" height="1500" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 22" src="img/gallery/15.jpg" width="1500" height="1500" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 23" src="img/gallery/16.jpg" width="1438" height="1438" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 24" src="img/gallery/21.jpg" width="2560" height="2560" style="width:100%;height:auto">
+        <img class="galleryPic" loading="lazy" decoding="async" alt="真趣园画廊作品 25" src="img/gallery/22.jpg" width="1400" height="1400" style="width:100%;height:auto">
+
+      </div>
+    </div>
+    <div id="gallery-end" aria-hidden="true"></div>
+  </main>
+  <script>
+    // Get the modal
+    var modal = document.getElementById("myModal");
+
+    // Get the image and insert it inside the modal - use its "alt" text as a caption
+    // var img = document.getElementById("myImg");
+    var img = document.getElementsByClassName("galleryPic");
+    var modalImg = document.getElementById("img01");
+    var captionText = document.getElementById("caption");
+    var current = 0;
+    function show(i) {
+      current = (i + img.length) % img.length; // wrap around at both ends
+      modalImg.src = img[current].src;
+      modalImg.alt = img[current].alt;
+    }
+    // Number the originals so the arrows browse the set once, and copies open the right picture
+    img = Array.prototype.slice.call(img);
+    img.forEach(function(pic, i) { pic.dataset.index = i; });
+    document.querySelector(".row").addEventListener("click", function(e) {
+      var pic = e.target.closest(".galleryPic");
+      if (!pic) return;
+      show(Number(pic.dataset.index));
+      modal.classList.add("open");
+    });
+
+    // Endless scroll: near the bottom, append the set to each column again
+    var columns = Array.prototype.slice.call(document.querySelectorAll(".row .column"));
+    var originals = columns.map(function(col) {
+      return Array.prototype.slice.call(col.querySelectorAll(".galleryPic"));
+    });
+    new IntersectionObserver(function(entries) {
+      if (!entries[0].isIntersecting) return;
+      columns.forEach(function(col, c) {
+        originals[c].forEach(function(pic) {
+          col.appendChild(pic.cloneNode(false));
+        });
+      });
+    }, { rootMargin: "0px 0px 1200px 0px" }).observe(document.getElementById("gallery-end"));
+
+    function closeModal() {
+      modal.classList.remove("open");
+    }
+    document.querySelector(".picArrow--prev").onclick = function() { show(current - 1); };
+    document.querySelector(".picArrow--next").onclick = function() { show(current + 1); };
+    // Close with the ×, a click on the dark background, or Esc
+    document.getElementsByClassName("picClose")[0].onclick = closeModal;
+    modal.onclick = function(e) {
+      if (e.target === modal) closeModal();
+    };
+    // Keyboard: ← → to browse, Esc to close
+    document.addEventListener("keydown", function(e) {
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") closeModal();
+      else if (e.key === "ArrowLeft") show(current - 1);
+      else if (e.key === "ArrowRight") show(current + 1);
+    });
+    // Phones: swipe left / right to browse
+    var touchX = null;
+    modal.addEventListener("touchstart", function(e) {
+      touchX = e.touches[0].clientX;
+    }, { passive: true });
+    modal.addEventListener("touchend", function(e) {
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    });
+  </script>
+
+  <script src="js/block-marquee.js"></script>
+
+</body>
+
+</html>

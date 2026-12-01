@@ -1,0 +1,40 @@
+/**
+ * Cascade
+ */
+:root {
+   --paper: var(--black);
+   --ink: var(--white);
+}
+
+.block-info { font-size: 1.6rem; }
+
+.block-info p { max-width: 45ch; }
+
+/* Phones: the essay at a readable size */
+@media (max-width: 600px) {
+   .block-info { font-size: 1.2rem; line-height: 1.6; }
+}
+
+
+
+/* Video device */
+.video_device .device--screen {
+    padding: 0 !important; /* Enables the video to stretch over the full height
+                              in Safari, too. */
+    overflow: hidden;
+}
+
+.video_device .device--controls { z-index: 2; }
+
+
+
+/* Werk Chow Chow */
+#werk_chow_chow {
+   max-width: 20vmin;
+   border-radius: 50%;
+   background-color: var(--neon_blue);
+   transform: matrix(0.866025, -0.5, 0.5, 0.866025, 0, 0);
+   z-index: 9979;
+}
+
+#werk_chow_chow svg { padding: calc(var(--min_space) / 4); }

@@ -1,0 +1,713 @@
+<!doctype html>
+<!-- all the cursor edit in cascade.css -->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <base href="/sofungarden/">
+  <meta name="description" content="真趣园 So Fun Garden — 苗晶发起的新媒体艺术企划，一座荒诞又充满隐喻的虚拟廟宇。2020">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="author" content="Code by Siman Li 2020">
+  <title>☻ 真趣园大观 · So Fun Garden Map ☰</title>
+  <link rel="canonical" href="https://www.siman.li/sofungarden/map">
+  <meta property="og:title" content="真趣园大观 · So Fun Garden Map">
+  <meta property="og:description" content="真趣园 So Fun Garden — 苗晶发起的新媒体艺术企划，一座荒诞又充满隐喻的虚拟廟宇。2020">
+  <meta property="og:url" content="https://www.siman.li/sofungarden/map">
+  <meta property="og:image" content="https://www.siman.li/sofungarden/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐲</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+  <link href="css/index.css" rel="stylesheet">
+  <link href="css/panic.css" rel="stylesheet">
+  <link href="css/transitions.css" rel="stylesheet">
+  <script src="js/transitions.js"></script>
+  <script>
+    // Map canvas scale: window width / 1440 (the width the map was laid out at)
+    (function () {
+      function fit() {
+        var w = document.documentElement.clientWidth || window.innerWidth;
+        document.documentElement.style.setProperty('--map-scale', w / 1440);
+      }
+      fit();
+      window.addEventListener('resize', fit);
+      document.addEventListener('DOMContentLoaded', fit);
+    })();
+  </script>
+  <style>
+    .info {
+      color: red;
+    }
+
+    :root {
+      --marquee--font_size: 1rem;
+      --marquee--line_height: 1.75;
+      --marquee--height: calc(var(--marquee--font_size) * var(--marquee--line_height));
+    }
+
+    .marquee--wrapper {
+      position: relative;
+      width: 100%;
+      min-height: var(--marquee--height);
+      height: var(--marquee--height);
+      font-family: var(--font_family--sans_serif);
+      font-size: var(--marquee--font_size);
+      line-height: var(--marquee--line_height);
+      color: #1700FF;
+      background-color: var(--ink);
+      box-shadow: 0 0 2px rgba(0, 0, 0, 0.07), 0 0 4px rgba(0, 0, 0, 0.07), 0 0 8px rgba(0, 0, 0, 0.07), 0 0 16px rgba(0, 0, 0, 0.07);
+      overflow: hidden;
+      z-index: 9980;
+    }
+
+    .marquee {
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding-top: 0em;
+      margin-top: -0.1em;
+      padding-left: 0.25em;
+      white-space: nowrap;
+    }
+
+    .marquee--wrapper.fixed {
+      position: fixed;
+      left: 0;
+    }
+
+    .marquee--wrapper.fixed:first-of-type {
+      top: 0;
+      background-color: #FFB7BC;
+      border-bottom: 4px solid #1700FF;
+    }
+
+    .marquee--wrapper.fixed:last-of-type {
+      bottom: 0;
+      background-color: #FFB7BC;
+      border-top: 4px solid #1700FF;
+    }
+
+    .marquee--wrapper.fixed+header,
+    .marquee--wrapper.fixed+main {
+      margin-top: var(--marquee--height);
+    }
+
+    .marquee--wrapper.fixed~footer {
+      margin-bottom: var(--marquee--height);
+    }
+
+    body {
+      background-color: #69d37a;
+    }
+
+    .color_c_con {
+      position: absolute;
+      top: 16%;
+      left: 10%;
+      z-index: -1;
+      height: 100%;
+      min-width: 20%;
+      max-width: 30%;
+      margin: 0 auto;
+    }
+
+    .hulu_con {
+      position: relative;
+      margin-left: auto;
+      margin-right: auto;
+      top: 70px;
+      z-index: 1;
+      height: 100%;
+      min-width: 5%;
+      max-width: 8%;
+      margin: 0 auto;
+      -webkit-animation: breathing 3s ease-out infinite normal;
+      animation: breathing 3s ease-out infinite normal;
+    }
+
+    @-webkit-keyframes breathing {
+      0% {
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+      }
+
+      25% {
+        -webkit-transform: scale(1);
+        transform: scale(1);
+      }
+
+      60% {
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+      }
+
+      100% {
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+      }
+    }
+
+    @keyframes breathing {
+      0% {
+        -webkit-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        transform: scale(0.9);
+      }
+
+      25% {
+        -webkit-transform: scale(1);
+        -ms-transform: scale(1);
+        transform: scale(1);
+      }
+
+      60% {
+        -webkit-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        transform: scale(0.9);
+      }
+
+      100% {
+        -webkit-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        transform: scale(0.9);
+      }
+    }
+
+    .print_con {
+      position: absolute;
+      top: 8%;
+      right: 18%;
+      min-width: 8%;
+      max-width: 13%;
+    }
+
+    .temple_con {
+      position: relative;
+      top: -150px;
+      margin-left: auto;
+      margin-right: auto;
+      min-width: 20%;
+      max-width: 30%;
+    }
+
+    .arvr_con {
+      position: absolute;
+      top: 80%;
+      left: 2%;
+      min-width: 40%;
+      max-width: 50%;
+    }
+
+    .av_con {
+      position: absolute;
+      top: 80%;
+      right: 3%;
+      min-width: 20%;
+      max-width: 30%;
+    }
+
+    .s_shape_con {
+      position: absolute;
+      top: 36%;
+      right: 1%;
+      min-width: 15%;
+      max-width: 25%;
+      /* filter: drop-shadow(0px 0px 2px #0FAC12); */
+    }
+
+    .douhao_con {
+      position: absolute;
+      top: 80%;
+      left: -10%;
+      min-width: 105%;
+      max-width: 130%;
+      z-index: -1;
+    }
+
+    .sphere2_con {
+      position: absolute;
+      top: 140%;
+      left: 20%;
+      min-width: 7%;
+      max-width: 9%;
+      z-index: 4;
+      -webkit-animation: spin 3s linear infinite;
+      -moz-animation: spin 3s linear infinite;
+      animation: spin 3s linear infinite;
+    }
+    .neoTemple_con {
+      position: absolute;
+      /* top: -220px; */
+      top: 160%;
+      left: 2%;
+      min-width: 50%;
+      max-width: 60%;
+    }
+
+    .buttom_con {
+      position: absolute;
+      top: 110%;
+      right: 16%;
+      min-width: 20%;
+      max-width: 28%;
+      z-index: -1;
+    }
+
+    .butt_con {
+      position: absolute;
+      top: 200%;
+      right: 16%;
+      min-width: 70%;
+      max-width: 80%;
+      z-index: -1;
+    }
+
+    .kedou_con {
+      position: absolute;
+      top: 240%;
+      left: 2%;
+      min-width: 20%;
+      max-width: 25%;
+      z-index: -1;
+      filter: drop-shadow(0px 0px 20px #D7D7D7);
+      -webkit-animation: breathing 2s ease-out infinite normal;
+      animation: breathing 2s ease-out infinite normal;
+    }
+
+    @-webkit-keyframes breathing {
+      0% {
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+      }
+
+      25% {
+        -webkit-transform: scale(1);
+        transform: scale(1);
+      }
+
+      60% {
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+      }
+
+      100% {
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+      }
+    }
+
+    @keyframes breathing {
+      0% {
+        -webkit-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        transform: scale(0.9);
+      }
+
+      25% {
+        -webkit-transform: scale(1);
+        -ms-transform: scale(1);
+        transform: scale(1);
+      }
+
+      60% {
+        -webkit-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        transform: scale(0.9);
+      }
+
+      100% {
+        -webkit-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        transform: scale(0.9);
+      }
+    }
+
+    /* text ring animations */
+    .text_ring_con {
+      position: absolute;
+      top: 28%;
+      left: 10%;
+      min-width: 10%;
+      max-width: 25%;
+      z-index: 3;
+      margin: -60px 0 0 -60px;
+      -webkit-animation: spin 4s linear infinite;
+      -moz-animation: spin 4s linear infinite;
+      animation: spin 4s linear infinite;
+    }
+
+    /* here is for the second text big ring */
+    .text_ring_con2 {
+      position: absolute;
+      /* top: 280%; */
+      top: 170%;
+      right: 10%;
+      z-index: -1;
+      min-width: 40%;
+      max-width: 55%;
+      margin: -60px 0 0 -60px;
+      -webkit-animation: spin 8s linear infinite;
+      -moz-animation: spin 8s linear infinite;
+      animation: spin 8s linear infinite;
+    }
+
+    @-moz-keyframes spin {
+      100% {
+        -moz-transform: rotate(360deg);
+      }
+    }
+
+    @-webkit-keyframes spin {
+      100% {
+        -webkit-transform: rotate(360deg);
+      }
+    }
+
+    @keyframes spin {
+      100% {
+        -webkit-transform: rotate(360deg);
+        transform: rotate(360deg);
+      }
+    }
+
+    /* zoom animation on the projects here */
+    .MapProject {
+      transition: transform .2s;
+    }
+
+    .MapProject:hover {
+      -ms-transform: scale(1.1);
+      /* IE 9 */
+      -webkit-transform: scale(1.1);
+      /* Safari 3-8 */
+      transform: scale(1.1);
+      filter: drop-shadow(0px 0px 10px #1700FF);
+    }
+
+    /* small hulu */
+    .hulu_s_con {
+      position: absolute;
+      top: 40%;
+      right: 26%;
+      margin-left: auto;
+      margin-right: auto;
+      min-width: 4%;
+      max-width: 7%;
+      z-index: -1;
+      -webkit-animation: spin 10s linear infinite;
+      -moz-animation: spin 10s linear infinite;
+      animation: spin 10s linear infinite;
+    }
+
+    @-moz-keyframes spin {
+      100% {
+        -moz-transform: rotate(360deg);
+      }
+    }
+
+    @-webkit-keyframes spin {
+      100% {
+        -webkit-transform: rotate(360deg);
+      }
+    }
+
+    @keyframes spin {
+      100% {
+        -webkit-transform: rotate(360deg);
+        transform: rotate(360deg);
+      }
+    }
+    @media screen and (max-width: 1000px) {
+    }
+
+    .grad_sphere_con {
+      position: absolute;
+      /* top: 65%; */
+      bottom: 12%;
+      left: 32%;
+      min-width: 4%;
+      max-width: 6%;
+      z-index: 10;
+    }
+
+    .bubble_con {
+      position: absolute;
+      /* top: 65%; */
+      top: 48%;
+      right: 8%;
+      min-width: 4%;
+      max-width: 10%;
+      z-index: 4;
+    }
+
+    .flexContent {
+      -webkit-box-align: center;
+      -ms-flex-align: center;
+      align-items: center;
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      height: 100vh;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      justify-content: center;
+      margin: 0;
+      max-width: 100%;
+      width: 100vw;
+    }
+    .mapPopUp {
+      filter: drop-shadow(0 0 16px rgba(0, 0, 0, 0.4));
+    }
+    #arPop{
+      position: absolute;
+      /* position: relative; */
+      /* top:230px; */
+      top:230px;
+      /* top:60%; */
+      right:-6%;
+      min-width: 40%;
+      max-width: 60%;
+      z-index: 100;
+    }
+    #neoPop{
+      position: absolute;
+      top:1000px;
+      left:300px;
+      min-width: 35%;
+      max-width: 50%;
+      z-index: 100;
+    }
+    #avPop{
+      position: absolute;
+      top:600px;
+      right:100px;
+      min-width: 35%;
+      max-width: 50%;
+      z-index: 100;
+    }
+    #printPop{
+      position: absolute;
+      top:-600px;
+      right:0%;
+      min-width: 35%;
+      max-width: 50%;
+      z-index: 100;
+    }
+    #webPop{
+      position: absolute;
+      top:-250px;
+      left:0%;
+      min-width: 25%;
+      max-width: 45%;
+      z-index: 300;
+    }
+
+    /* ---------------------------------------------------------------
+       The map is one 1440px-wide canvas, laid out exactly as it looked
+       in a 1440 × 790 window, then scaled as a whole to the window's
+       width (--map-scale, set in <head>). Shrinking the window shrinks
+       everything together: no piece changes size or place relative
+       to the others.
+       --------------------------------------------------------------- */
+    .map-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      width: 1440px;
+      height: 2700px;
+      margin: 0;
+      overflow: hidden;
+      zoom: var(--map-scale, 1);
+      background-image: url("img/map_background.png");
+      background-position: 0 0;
+    }
+
+    .map-canvas > div,
+    .map-canvas .mapPopUp img {
+      position: absolute;
+      right: auto;
+      bottom: auto;
+      height: auto;
+      min-width: 0;
+      max-width: none;
+      margin: 0;
+    }
+
+    .map-canvas .mapPopUp {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      pointer-events: none;
+    }
+
+    .map-canvas .mapPopUp img {
+      pointer-events: auto;
+    }
+
+
+    .map-canvas .color_c_con { left: 144px; top: 126px; width: 432px; height: 790px; }
+    .map-canvas .hulu_con { left: 662px; top: 112px; width: 115px; }
+    .map-canvas .print_con { left: 946px; top: 111px; width: 187px; }
+    .map-canvas .temple_con { left: 504px; top: 190px; width: 432px; }
+    .map-canvas .arvr_con { left: 76px; top: 680px; width: 720px; }
+    .map-canvas .av_con { left: 917px; top: 680px; width: 432px; }
+    .map-canvas .douhao_con { left: -96px; top: 680px; width: 1512px; }
+    .map-canvas .sphere2_con { left: 336px; top: 1154px; width: 130px; }
+    .map-canvas .neoTemple_con { left: 76px; top: 1312px; width: 864px; }
+    .map-canvas .grad_sphere_con { left: 508px; top: 609px; width: 86px; }
+    .map-canvas .bubble_con { left: 1142px; top: 427px; width: 135px; }
+    .map-canvas .text_ring_con { left: 84px; top: 161px; width: 360px; }
+    .map-canvas .text_ring_con2 { left: 504px; top: 1283px; width: 792px; }
+    .map-canvas .hulu_s_con { left: 965px; top: 364px; width: 101px; }
+    .map-canvas .s_shape_con { left: 1018px; top: 332px; width: 360px; }
+    .map-canvas .buttom_con { left: 759px; top: 917px; width: 403px; }
+    .map-canvas .butt_con { left: 48px; top: 1628px; width: 1115px; }
+    .map-canvas .kedou_con { left: 76px; top: 1944px; width: 360px; }
+    .map-canvas #arPop { left: 666px; top: 1049px; width: 807px; }
+    .map-canvas #neoPop { left: 348px; top: 1819px; width: 673px; }
+    .map-canvas #avPop { left: 620px; top: 1419px; width: 673px; }
+    .map-canvas #printPop { left: 720px; top: 219px; width: 673px; }
+    .map-canvas #webPop { left: 48px; top: 569px; width: 605px; }
+  </style>
+</head>
+<body>
+  <aside class="marquee--wrapper fixed" id="topMap">
+    <div class="marquee">SO FUN GARDEN MAP 真趣园地图 +++</div>
+  </aside>
+  <aside class="marquee--wrapper fixed" id="botMap">
+    <div class="marquee">SO FUN GARDEN MAP 真趣园地图 +++</div>
+  </aside>
+  <header class="minimal-back stack">
+    <a class="close" href="/sofungarden" aria-label="回到真趣园首页">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 250 250">
+        <polygon points="154.6,125 250,220.4 220.4,250 125,154.6 29.6,250 0,220.4 95.4,125 0,29.6 29.6,0 125,95.4 220.4,0 250,29.6 " /></svg>
+    </a>
+  </header>
+  <main class="stack">
+    <div class="map-canvas">
+    <div class="color_c_con">
+      <img alt="" id="color_c" src="img/map/color_c.svg">
+    </div>
+    <div class="hulu_con center">
+      <img alt="" id="hulu" src="img/map/hulu.svg"></div>
+      <!-- print project -->
+    <div class="print_con MapProject">
+      <img alt="丝网印刷 · Print" src="img/map/print.png" onclick="showPrint()"></div>
+    <div class="temple_con MapProject">
+      <img alt="真趣园网站 · Web" id="temple" src="img/map/temple.png" onclick="showWeb()"></div>
+    <!-- ar project -->
+    <div class="arvr_con MapProject">
+      <img alt="AR/VR 项目" src="img/map/arvr.png" onclick="showAR()"></div>
+    <!-- av project -->
+    <div class="av_con MapProject">
+      <img alt="影音项目 · AV" src="img/map/av.png" onclick="showAv()"></div>
+    <!-- douhao -->
+    <div class="douhao_con">
+      <img alt="" src="img/map/douhao.svg"></div>
+    <div class="sphere2_con">
+      <img alt="" src="img/map/sphere2.png"></div>
+    <div class="neoTemple_con MapProject">
+      <img alt="新庙宇 · Neo Temple" src="img/map/neo_temple.png" onclick="showNeo()"></div>
+    <!-- <article class="flexContent"> -->
+    <div class="grad_sphere_con rellax" data-rellax-speed="-3">
+      <img alt="" src="img/map/grad_sphere.svg">
+    </div>
+    <div class="bubble_con rellax" data-rellax-speed="-6">
+      <img alt="" id="bubble" src="img/map/bubble.svg"></div>
+    <!-- </article> -->
+    <!-- here are text rings -->
+    <div class="text_ring_con">
+      <img alt="" src="img/map/text_ring.png"></div>
+    <div class="text_ring_con2"> <img alt="" src="img/map/text_ring.png"></div>
+    <div class="hulu_s_con">
+      <img alt="" src="img/map/hulu_s.svg"></div>
+    <div class="s_shape_con">
+      <img alt="" src="img/map/s_shape.png"></div>
+    <div class="buttom_con">
+      <img alt="" src="img/map/buttom.svg"></div>
+    <div class="butt_con">
+      <img alt="" src="img/map/butt.svg"></div>
+    <div class="kedou_con">
+      <img alt="" src="img/map/kedou.svg"></div>
+    <!-- color ring -->
+
+ <!-- project pop ups -->
+<article class="mapPopUp">
+  <img alt="AR/VR 项目介绍" src="img/map/pop/ar.svg" id="arPop" style="display:none;">
+  <img alt="新庙宇项目介绍" src="img/map/pop/neo_temple.svg" id="neoPop" style="display:none;">
+  <img alt="影音项目介绍" src="img/map/pop/avPart.svg" id="avPop" style="display:none;">
+  <img alt="丝网印刷项目介绍" src="img/map/pop/print.svg" id="printPop" style="display:none;">
+  <img alt="真趣园网站项目介绍" src="img/map/pop/web.svg" id="webPop" style="display:none;">
+
+</article>
+    </div>
+  </main>
+
+  <script src="js/rellax.min.js"></script>
+  <script>
+    var rellax = new Rellax('.rellax');
+    //here is for zoom while scrolling
+    window.addEventListener('load', function() {
+      var box = document.getElementById('bubble');
+
+      window.addEventListener('scroll', function() {
+        // scroll progress 0 → 1 over the whole map (its height follows the canvas scale),
+        // so the bubble grows from 1× at the top to 2× at the bottom
+        var room = document.documentElement.scrollHeight - window.innerHeight;
+        var scrolled = (room > 0 ? window.scrollY / room : 0) + 1;
+        box.style.transform = 'scale(' + scrolled + ')';
+      }, { passive: true });
+    }, false);
+  </script>
+  <script src="js/block-marquee.js"></script>
+  <script>
+    function showAR() {
+      var x = document.getElementById("arPop");
+      if (x.style.display === "none") {
+        x.style.display = "block";
+      } else {
+        x.style.display = "none";
+      }
+    }
+    function showNeo() {
+      var x = document.getElementById("neoPop");
+      if (x.style.display === "none") {
+        x.style.display = "block";
+      } else {
+        x.style.display = "none";
+      }
+    }
+    function showAv() {
+      var x = document.getElementById("avPop");
+      if (x.style.display === "none") {
+        x.style.display = "block";
+      } else {
+        x.style.display = "none";
+      }
+    }
+    function showPrint() {
+      var x = document.getElementById("printPop");
+      if (x.style.display === "none") {
+        x.style.display = "block";
+      } else {
+        x.style.display = "none";
+      }
+    }
+    function showWeb(){
+      var x = document.getElementById("webPop");
+      if (x.style.display === "none") {
+        x.style.display = "block";
+      } else {
+        x.style.display = "none";
+      }
+    }
+  </script>
+</body>
+
+</html>
