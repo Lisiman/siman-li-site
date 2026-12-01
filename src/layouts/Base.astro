@@ -3,6 +3,10 @@
 import '@fontsource/eb-garamond/400.css';
 import '@fontsource/eb-garamond/400-italic.css';
 import '@fontsource/cutive-mono/400.css';
+// the title's italic and the body's roman, fetched with the page (preloaded below) rather than once the CSS is read, so the
+// first paint already has them: no flash of a fallback serif swapping to Garamond on every load
+import garamondItalic from '@fontsource/eb-garamond/files/eb-garamond-latin-400-italic.woff2?url';
+import garamond from '@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2?url';
 import '../styles/global.css';
 import '../styles/links.css';
 interface Props {
@@ -43,6 +47,8 @@ const imageUrl = new URL(image, site).href;
   <!-- the three characters 李思曼 (Noto Serif SC 500, OFL), served from this site, not Google: Google is blocked in China, and
        its stylesheet held the whole page back there. 1.5 KB; the face itself is in global.css -->
   <link rel="preload" href="/fonts/noto-serif-sc-500-lisiman.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={garamondItalic} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={garamond} as="font" type="font/woff2" crossorigin />
   <!-- dark mode before first paint: night in New York (sun below the horizon). Same sun formula as Painting.astro();
        hero.ts keeps it up to date. Clicking the sun/moon flips it for this page view only — a reload follows the sky again. -->
   <script is:inline>(function () {
