@@ -238,15 +238,16 @@
 /* the lingzhi's almanac (hero.ts 7b', almanac.ts): a hanging scroll, the same as the About photo's (works.css
    .about-photo): a hollow roller at top and bottom, hairline sides. It unrolls from the top — the paper uncovered
    downward as the bottom roller drops — and rolls back up when the mouse leaves. Read top to bottom, right to left. */
-.almanac { --frame: var(--mid); position: absolute; z-index: 5; color: var(--ink); opacity: 0; pointer-events: none; transition: opacity .3s ease .9s; }
-.almanac.is-on { opacity: 1; pointer-events: auto; transition: opacity .15s ease; }
+.almanac { --frame: var(--mid); position: absolute; z-index: 5; color: var(--ink); opacity: 0; pointer-events: none; transition: opacity .25s ease .6s; }   /* timed like the Buddha's teaching (.teaching) */
+.almanac.is-on { opacity: 1; pointer-events: auto; transition: opacity .2s ease; }
 .almanac .roller { display: block; position: relative; height: 7px; margin: 0 -7px; border: 1.2px solid var(--frame); border-radius: 2px; box-sizing: border-box; background: var(--bg); z-index: 1; }
 .almanac .roller::before, .almanac .roller::after { content: ''; position: absolute; top: -3.6px; width: 6px; height: 12px; border: 1.2px solid var(--frame); border-radius: 1.5px; box-sizing: border-box; background: var(--bg); }
 .almanac .roller::before { left: -6px; } .almanac .roller::after { right: -6px; }
 .alm-clip { position: relative; background: var(--bg);
-  border-left: 1px solid var(--frame); border-right: 1px solid var(--frame); clip-path: inset(0 0 100% 0); transition: clip-path 1.2s cubic-bezier(.55,0,.2,1); }
-.almanac .roller:last-child { transform: translateY(calc(-1 * var(--ph, 0px))); transition: transform 1.2s cubic-bezier(.55,0,.2,1); }
-.almanac.is-on .alm-clip { clip-path: inset(0 0 0 0); }
+  border-left: 1px solid var(--frame); border-right: 1px solid var(--frame); clip-path: inset(0 0 100% 0); transition: clip-path .8s cubic-bezier(.6,0,.2,1); }
+.almanac .roller:last-child { transform: translateY(calc(-1 * var(--ph, 0px))); transition: transform .8s cubic-bezier(.6,0,.2,1); }
+.almanac.is-on .alm-clip { clip-path: inset(0 0 0 0); transition-delay: .05s; }
+.almanac.is-on .roller:last-child { transition-delay: .05s; }
 .almanac.is-on .roller:last-child { transform: none; }
 .almanac.is-set .alm-clip, .almanac.is-set .roller:last-child { transition: none; }   /* rolled up in place before it shows */
 /* the page itself: a small tear-off calendar page, its rows ruled off — the year and month, the date, the lunar date and

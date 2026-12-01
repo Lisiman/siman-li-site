@@ -1029,7 +1029,7 @@ if (G.zhi) {
     const top = Math.max(pad, b.top - h.top - ch - 6);
     card.style.left = `${left.toFixed(0)}px`; card.style.top = `${top.toFixed(0)}px`;
     void card.offsetWidth; card.classList.remove('is-set'); void card.offsetWidth; card.classList.add('is-on');
-    clearTimeout(timer); timer = window.setTimeout(hide, 20000);
+    clearTimeout(timer); timer = window.setTimeout(hide, 16000);   // as long as the Buddha's teaching stays
   };
   hit.addEventListener('click', (e) => { e.stopPropagation(); clearTimeout(dwell); show(); });
   const leave = (e: PointerEvent): void => { if (e.pointerType === 'mouse') { clearTimeout(dwell); clearTimeout(away); away = window.setTimeout(hide, 300); } };
