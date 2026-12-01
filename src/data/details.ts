@@ -420,10 +420,11 @@ export const DETAILS: Detail[] = [
       press: [
         { label: 'NOWNESS', href: 'https://www.nowness.cn/picks/so-fun-garden-miaojing' },
       ],
-      // no link: the site is gone (sofungarden.com is now a parked domain); the URL shows in the frame
+      // sofungarden.com is now a parked domain; the site lives on here, rebuilt from its own code
+      live: { label: 'siman.li/sofungarden', href: '/sofungarden' },
     },
     // the recording, 1.5× (made from the site's own code, github.com/Lisiman/sofungarden; source in _source/so-fun-garden)
-    hero: { kind: 'video', src: `${W}/so-fun-garden/hero.mp4`, poster: `${W}/so-fun-garden/hero.jpg`, w: 1920, h: 1160, url: 'sofungarden.com' },
+    hero: { kind: 'video', src: `${W}/so-fun-garden/hero.mp4`, poster: `${W}/so-fun-garden/hero.jpg`, w: 1920, h: 1160, url: 'siman.li/sofungarden' },
     story: [],
     highlights: [],
     // stills from the music videos, then the posters and two framed works
