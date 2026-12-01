@@ -11,6 +11,7 @@ import { starPositions } from './stars';
 import { moonLines } from './moon';
 import { SITE } from '../data/site';
 import { TEACHINGS } from '../data/teachings';
+import { almanac } from './almanac';
 
 type Season = 'spring' | 'summer' | 'autumn' | 'winter';
 interface Wind { /** sway degrees */ a: number; /** seconds per swing */ d: number; /** boat bob px */ b: number }
@@ -46,7 +47,7 @@ const svg = $<SVGSVGElement>('scene');
 // On a portrait screen the whole width would leave the trees and rocks a thin strip at the bottom, so the painting is
 // drawn larger there (up to 1.4×) and a little of each side is left out: vx0 / vw = the part of the 1800 units across
 // that shows (a little more is kept on the right, where the pagoda stands, than on the left).
-let skyTop = 20, vx0 = 0, vw = 1800, treeGrow = 1;   // treeGrow: on a portrait screen the trees grow taller still (up to 1.3×, from their roots)
+let skyTop = 20, vx0 = 0, vw = 1800, treeGrow = 1;   // treeGrow: on a squarer or portrait screen the trees grow taller (up to 1.3×, from their roots)
 /** how much the sky's things (sun, moon, clouds) are enlarged on tall screens, where the painting is drawn small */
 const skyScale = (): number => Math.min(2.4, Math.max(1, Math.sqrt((720 - skyTop) / 700)));
 function fitSky(): boolean {
@@ -59,7 +60,9 @@ function fitSky(): boolean {
   // past the painting's edges, where the river and the hills carry on (the wings, section 1)
   let top = Math.round(720 - w * box.height / box.width);
   if (top > 95) { top = 95; if (zoom === 1) { const ww = Math.round((720 - top) * box.width / box.height); x0 = Math.round((1800 - ww) / 2); w = ww; } }   // wider still: the wings (below) fill the sides
-  treeGrow = Math.min(1.3, Math.max(1, 1 + (box.height / box.width - 1) * 1.5));
+  // the squarer the screen, the more sky over the trees: they grow from a usual wide screen (16:10, the painting 0.56 as tall
+  // as wide) to their full 1.3× by about 4:3, so they reach up toward the title instead of leaving a wide gap under it
+  treeGrow = Math.min(1.3, Math.max(1, 1 + (box.height / box.width - 0.56) * 2.3));
   if (top === skyTop && w === vw) return false;
   skyTop = top; vw = w; vx0 = x0; svg.setAttribute('viewBox', `${x0} ${top} ${w} ${720 - top}`);
   return true;
@@ -721,6 +724,8 @@ function toSvg(e: MouseEvent): DOMPoint {
 // on a small screen the whole painting is drawn small (1800 units across a phone's width), and a flock or a ripple
 // drawn in its units would shrink with it to a few pixels: draw them at least as big on screen as on a laptop
 const touchScale = (): number => Math.max(1, 0.8 / (svg.getScreenCTM()?.a || 0.8));
+/** a fish leaping out at a point on the water (set up with the fish below; none with reduced motion) */
+let leapAt: ((x: number, y: number) => void) | null = null;
 function ripple(x: number, y: number): void {
   const g = svgG('');
   g.setAttribute('transform', `translate(${x.toFixed(0)},${y.toFixed(0)}) scale(${touchScale().toFixed(2)})`);
@@ -771,7 +776,10 @@ svg.addEventListener('click', (e) => {
     return false;
   });
   const onRock = (Math.abs(near[0] - p.x) <= 6 && p.y > near[1] - 4) || onIslet;
-  if (p.y > G.w0 - 4 && !onRock) ripple(p.x, p.y);
+  if (p.y > G.w0 - 4 && !onRock) {
+    ripple(p.x, p.y);
+    if (Math.random() < 0.25) setTimeout(() => leapAt?.(p.x, p.y), 380);   // one touch in four: a small fish slips up out of the rings
+  }
   else if (p.y < G.w0 - 40) flock(p.x, p.y);
 });
 // now and then a little fish leaps out of the river and back in, somewhere on the open water — a small arc, a ring
@@ -788,15 +796,19 @@ if (!reduceMotion) {
     r.innerHTML = ([[16, 2, 0.8], [9, 1.2, 0.7]] as const).map(([rx, ry, w]) => `<ellipse class="ripple" rx="${rx}" ry="${ry}" style="stroke:var(--ink)" stroke-width="${w}"></ellipse>`).join('');
     g.appendChild(r);
   };
-  const leap = (): void => {
-    if (document.hidden || scrollY > innerHeight * 0.9) return;
+  const leap = (at?: [number, number]): void => {
+    if (!at && (document.hidden || scrollY > innerHeight * 0.9)) return;
     let x = 0, y = 0, ok = false;
+    if (at) { [x, y] = at; ok = true; }   // a touch on the water: right there
     for (let i = 0; i < 16 && !ok; i++) {
       x = vx0 + 80 + Math.random() * (vw - 160); y = G.w0 + 30 + Math.random() * (720 - G.w0 - 80);
       ok = !onStone(x, y) && !onStone(x + 30, y) && !onStone(x - 30, y);
     }
     if (!ok) return;
-    const dir = Math.random() < 0.5 ? -1 : 1, s = touchScale() * 1.4, D = 24, Hh = 15, T = 1000;
+    // one that answers a touch is smaller and quieter: a low, slow arc
+    const s = touchScale() * (at ? 1 : 1.4), D = at ? 20 : 24, Hh = at ? 8 : 15, T = at ? 1400 : 1000;
+    let dir = Math.random() < 0.5 ? -1 : 1;
+    if (at && onStone(x + dir * D * s, y)) dir = -dir;   // leap away from the rocks, never onto them
     const g = svgG(''); g.setAttribute('transform', `translate(${f1(x)},${f1(y)}) scale(${f1(dir * s)},${f1(s)})`);
     const fish = svgG(''); fish.setAttribute('opacity', '0');
     // drawn in line, like everything in the painting: the body, a forked tail, a dot of an eye
@@ -837,6 +849,7 @@ if (!reduceMotion) {
     setTimeout(() => { leap(); next(); }, Math.max(6000, (25000 / m) * (0.5 + Math.random())));
   };
   setTimeout(next, 4000);
+  leapAt = (x, y) => leap([x, y]);
 }
 const ferryman = $<SVGGElement>('ferryman');
 const head = $<SVGGElement>('ferry-head');
@@ -976,6 +989,58 @@ ferryman.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key ===
   hit.addEventListener('pointerleave', leave); card.addEventListener('pointerleave', leave); card.addEventListener('pointerenter', stay);
   hit.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); teach(); } });
   document.addEventListener('click', (e) => { if (!(e.target as Element).closest('.teaching')) hide(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+}
+
+// ---------------------------------------------------------------------------
+// 7b'. Rest on the lingzhi on the near rock (or touch them): today's almanac (老黄历) hangs down above them, a narrow
+// hanging scroll read top to bottom, right to left: the lunar date, the day in stems and branches, the solar term, and
+// what today is good for and what to avoid (almanac.ts). The same all day; it rolls up like the Buddha's teaching.
+if (G.zhi) {
+  const heroEl = svg.closest<HTMLElement>('.hero');
+  const [zx, zy, zr] = G.zhi;
+  const hit = document.createElementNS(SVGNS, 'circle');
+  hit.setAttribute('id', 'lingzhi'); hit.setAttribute('class', 'buddha-hit');
+  hit.setAttribute('cx', f1(zx)); hit.setAttribute('cy', f1(zy)); hit.setAttribute('r', f1(Math.max(22, zr)));
+  hit.setAttribute('style', 'fill:transparent;stroke:none');
+  hit.setAttribute('role', 'button'); hit.setAttribute('tabindex', '0'); hit.setAttribute('aria-label', 'The lingzhi — today’s almanac');
+  $('fx').before(hit);
+  const card = document.createElement('div');
+  card.className = 'almanac'; card.setAttribute('role', 'status'); card.setAttribute('aria-live', 'polite');
+  heroEl?.appendChild(card);
+  let timer = 0, dwell = 0, away = 0;
+  const hide = (): void => { card.classList.remove('is-on'); clearTimeout(timer); };
+  const show = (): void => {
+    if (!heroEl) return;
+    const A = almanac(SITE.city.tz);
+    const and = (l: [string, string][], w: string): string => l.map((x) => x[1]).join(` ${w} `);   // two items: "a and b" / "a or b"
+    // a page of a tear-off calendar: the year and month, today's date large, the lunar date and the weekday, then 宜 / 忌
+    card.innerHTML = `<i class="roller"></i><div class="alm-clip"><div class="alm-page">`
+      + `<div class="alm-top"><span>${A.gy}</span><span class="alm-seal" lang="zh">老黄历</span><span>${A.gMonthEn}</span></div>`
+      + `<div class="alm-day"><span>${A.gd}</span></div>`
+      + `<div class="alm-lunar" lang="zh"><span>${A.month}${A.day}</span><span>${A.weekday}</span></div>`
+      + `<p class="alm-do">By the old almanac, today favors ${and(A.yi, 'and')}, not ${and(A.ji, 'or')}.</p>`
+      + `</div></div><i class="roller"></i>`;
+    // rolled up in place first (no transition), then unrolled: the bottom roller drops as the paper is uncovered
+    card.classList.add('is-set'); card.classList.remove('is-on'); card.style.left = '0px'; card.style.top = '0px';
+    card.style.setProperty('--ph', `${card.querySelector<HTMLElement>('.alm-clip')!.offsetHeight}px`);
+    const h = heroEl.getBoundingClientRect(), b = hit.getBoundingClientRect(), cw = card.offsetWidth, ch = card.offsetHeight;
+    const pad = 16, left = Math.max(pad, Math.min(h.width - cw - pad, b.left + b.width / 2 - h.left - cw / 2));
+    const top = Math.max(pad, b.top - h.top - ch - 6);
+    card.style.left = `${left.toFixed(0)}px`; card.style.top = `${top.toFixed(0)}px`;
+    void card.offsetWidth; card.classList.remove('is-set'); void card.offsetWidth; card.classList.add('is-on');
+    clearTimeout(timer); timer = window.setTimeout(hide, 20000);
+  };
+  hit.addEventListener('click', (e) => { e.stopPropagation(); clearTimeout(dwell); show(); });
+  const leave = (e: PointerEvent): void => { if (e.pointerType === 'mouse') { clearTimeout(dwell); clearTimeout(away); away = window.setTimeout(hide, 300); } };
+  const stay = (): void => clearTimeout(away);
+  hit.addEventListener('pointerenter', (e) => {
+    stay();
+    if (e.pointerType === 'mouse' && !card.classList.contains('is-on')) { clearTimeout(dwell); dwell = window.setTimeout(show, 600); }
+  });
+  hit.addEventListener('pointerleave', leave); card.addEventListener('pointerleave', leave); card.addEventListener('pointerenter', stay);
+  hit.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+  document.addEventListener('click', (e) => { if (!(e.target as Element).closest('.almanac')) hide(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
 }
 

@@ -18,6 +18,7 @@ export interface Geo {
   /** scale factor of the composition */ k: number;
   /** ferry route: start (near shore) and end (far landing) */ S: Point; E: Point;
   bud: Point; /** the ground under the little Buddha */ budG: number; /** the top of the main mountain */ peakY: number;
+  /** the lingzhi on the near rock: centre x, y and a radius that covers the clump */ zhi: [number, number, number] | null;
 }
 
 export interface Landscape {

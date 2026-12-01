@@ -462,10 +462,12 @@ export const Painting: PaintingAPI = {
         if (L.kind === 'ledge') { const tip = a.reduce((b, p) => (p[0] > b[0] ? p : b), a[0]); for (let v = 0; v < 4; v++) { let vx = tip[0] - v * 14 - 6, vy = tip[1] + 6; vine += `M${f1(vx)},${f1(vy)}`; for (let s3 = 0; s3 < 6; s3++) { vy += R(8, 14); vx += R(-4, 4); vine += ` L${f1(vx)},${f1(vy)}`; shrub += `M${f1(vx)},${f1(vy)} l-2.4,2 M${f1(vx)},${f1(vy)} l2.4,2 `; } vine += ' '; } }
       }
     });
+    let zhiAt = null;   // where the lingzhi grow (hero.ts: touch them for today's almanac)
     { // lingzhi 灵芝: two or three ruyi-shaped caps on short stems, on the shoulder of the biggest land rock
       const big = lumps.filter((L) => L.kind !== 'water').sort((p, q) => q.w * q.h - p.w * p.h)[0];
       if (big) {
         const a = arc(big), p = a[Math.round(a.length * 0.72)], zs = 1.15 * g.k; let cap = '', ring = '', bgc = '';
+        zhiAt = [+p[0].toFixed(1), +(p[1] - 3 - 10 * zs).toFixed(1), +(26 * zs).toFixed(1)];   // the middle of the clump, and a reach that covers it
         [[0, 0, 1], [-15, 5, 0.75], [12, 7, 0.6]].forEach(([dx, dy, sc]) => {
           const x = p[0] + dx * zs, y = p[1] - 3 + dy * zs, s4 = zs * sc * 1.25, cx = x + R(-3, 3), cy = y - 14 * s4;
           const c = `M${f1(cx - 9 * s4)},${f1(cy + 2 * s4)} Q${f1(cx - 11 * s4)},${f1(cy - 6 * s4)} ${f1(cx - 3 * s4)},${f1(cy - 6.5 * s4)} Q${f1(cx)},${f1(cy - 9 * s4)} ${f1(cx + 3 * s4)},${f1(cy - 6.5 * s4)} Q${f1(cx + 11 * s4)},${f1(cy - 6 * s4)} ${f1(cx + 9 * s4)},${f1(cy + 2 * s4)} Q${f1(cx + 4 * s4)},${f1(cy)} ${f1(cx)},${f1(cy + 2.4 * s4)} Q${f1(cx - 4 * s4)},${f1(cy)} ${f1(cx - 9 * s4)},${f1(cy + 2 * s4)} Z`;
@@ -570,7 +572,7 @@ export const Painting: PaintingAPI = {
       stats: `${st.trees} trees · ${st.marks} leaf marks · ${st.moss} moss dots`, trees: TR, reeds: RD,
       // the other shore: the little Buddha by the pagoda (the sun sets into his halo)
       far: { x: budX, y: budY },
-      geo: { w0: g.w0, rkx: rk.x1, rky: rTopAt(rk.x1), rocks: pts, islets: islets.map((q) => ({ top: q.a.map((p) => [+p[0].toFixed(1), +p[1].toFixed(1)]), by: q.by })), k: g.k, S: [rk.x1 + 70, 0.8 * H], E: [budX - 40, br.base + 22], bud: [budX, budY], budG: bud ? bud.g : budY, peakY: g.main.top }
+      geo: { w0: g.w0, rkx: rk.x1, rky: rTopAt(rk.x1), rocks: pts, islets: islets.map((q) => ({ top: q.a.map((p) => [+p[0].toFixed(1), +p[1].toFixed(1)]), by: q.by })), k: g.k, S: [rk.x1 + 70, 0.8 * H], E: [budX - 40, br.base + 22], bud: [budX, budY], budG: bud ? bud.g : budY, peakY: g.main.top, zhi: zhiAt }
     };
   },
 
