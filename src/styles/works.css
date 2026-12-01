@@ -63,6 +63,11 @@ html:not([data-view="img"]) .view--img, html[data-view="img"] .view--txt { displ
   .stag:has(.cv-block) .scol2 { padding-top: 0; }
   .stag:has(.cv-block) .scol:first-child { justify-content: space-between; }
 }
+/* Art: as airy as Web, whose left column spreads to ~5.5X between works; here the same 5.5X, so the two columns
+   take turns (a work on one side mostly where the other side is between works) instead of running side by side */
+@media (min-width: 761px) {
+  #art .scol { gap: calc(5.5 * var(--step)); }
+}
 .card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; text-decoration: none; color: var(--ink); }
 .card--end { align-items: flex-end; }
 .vt-box { display: block; }   /* carries a work's page-transition name (Works.astro) */

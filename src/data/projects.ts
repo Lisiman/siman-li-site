@@ -88,6 +88,8 @@ export const ART: Body = {
     { n: 'A.01', title: 'Windloom', cat: 'Installation, NIME, Creative Coding', href: '/work/windloom', media: artImg('windloom', 500, 647), size: 0.7 },   // tall: drawn 30% smaller
     { n: 'A.04', title: 'The Crossings', cat: 'Projection mapping, Installation', href: '/work/the-crossings', media: artImg('the-crossings', 1600, 730) },
     { n: 'A.08', title: 'Drifter', cat: '3D animation film', href: '/work/drifter', media: artImg('drifter', 1600, 900) },
+    // (moved over from the right: the right column ran much longer, leaving the left empty beside Mother River)
+    { n: 'A.07', title: 'Quick Hand Gallery', cat: '3D, VR', href: '/work/quick-hand-gallery', media: artImg('quick-hand-gallery', 1600, 856) },
   ],
   right: [
     { n: 'A.02', title: 'Fortune on Hand', cat: 'Installation, Creative Coding', href: '/work/fortune-on-hand', media: artImg('fortune-on-hand', 1600, 900) },
@@ -96,7 +98,6 @@ export const ART: Body = {
     { n: 'A.05', title: 'Sea and Mulberry Field', cat: 'Installation', href: '/work/sea-and-mulberry-field', media: artImg('sea-and-mulberry-field', 1600, 900) },
     // 2025: its cover a loop of the river winding down (turned 10°, closer), from its film
     { n: 'A.06', title: 'Mother River', cat: 'Installation', href: '/work/mother-river', media: artVid('mother-river', 1600, 900) },
-    { n: 'A.07', title: 'Quick Hand Gallery', cat: '3D, VR', href: '/work/quick-hand-gallery', media: artImg('quick-hand-gallery', 1600, 856) },
   ],
 };
 
