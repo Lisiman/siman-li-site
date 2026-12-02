@@ -259,7 +259,7 @@
 .alm-top { letter-spacing: .06em; }
 .alm-top > span:not(.alm-seal) { transform: translateY(1px); }   /* the mono figures sit a hair high in their line box: nudged to the middle of the row */
 .alm-lunar { font-family: var(--zh); font-size: 8px; }
-.alm-seal { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 12px; padding: 0 4px 1.8px 5px; font-family: var(--zh); font-size: 7px; line-height: 1; letter-spacing: .12em; border: 1px solid currentColor; border-radius: 50%; }   /* 老黄历 in a little oval of a set height, centred in the row by the flex box (not by its font's metrics) */
+.alm-seal { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 12px; padding: 0 4px .5px 5px; font-family: var(--zh); font-size: 7px; line-height: 1; letter-spacing: .12em; border: 1px solid currentColor; border-radius: 50%; }   /* 老黄历 in a little oval of a set height, centred in the row by the flex box (not by its font's metrics) */
 .alm-day { display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 96px; padding: 0 !important; font-family: var(--serif); font-size: 80px; line-height: 1; color: var(--ink); font-variant-numeric: lining-nums; }   /* the date: solid ink, centred in its square both ways */
 .alm-day span { position: relative; top: -3px; }   /* the figures carry room for descenders below: lifted so the ink sits in the middle */
 .alm-do { padding-block: 5px 6px; }
