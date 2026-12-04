@@ -45,24 +45,32 @@ const svg = $<SVGSVGElement>('scene');
 // On tall (portrait) screens the sky grows upward so it starts right under the header: the landscape keeps its size
 // and stays on the bottom; only the viewBox reaches higher. skyTop = the top of the visible sky in painting units.
 // On a portrait screen the whole width would leave the trees and rocks a thin strip at the bottom, so the painting is
-// drawn larger there (up to 1.4×) and a little of each side is left out: vx0 / vw = the part of the 1800 units across
-// that shows (a little more is kept on the right, where the pagoda stands, than on the left).
-let skyTop = 20, vx0 = 0, vw = 1800, treeGrow = 1;   // treeGrow: on a squarer or portrait screen the trees grow taller (up to 1.3×, from their roots)
+// drawn larger there (up to ~1.22×) and a little of each side is left out: vx0 / vw = the part of the 1800 units across
+// that shows (more is left out on the right, past the pagoda, than on the left, before the trees).
+let skyTop = 20, vx0 = 0, vw = 1800, treeGrow = 1;   // treeGrow: on a squarer or portrait screen the trees grow larger (up to 1.3×, 1.8× held upright; from their roots)
 /** how much the sky's things (sun, moon, clouds) are enlarged on tall screens, where the painting is drawn small */
 const skyScale = (): number => Math.min(2.4, Math.max(1, Math.sqrt((720 - skyTop) / 700)));
 function fitSky(): boolean {
   const box = svg.parentElement!.getBoundingClientRect();
   if (!box.width || !box.height) return false;
   const zoom = Math.min(1.4, Math.max(1, 1 + (box.height / box.width - 1) * 2));   // 1 up to a square, 1.4 from a little taller than square (a tablet held upright, a phone)
-  let w = Math.round(1800 / zoom), x0 = Math.round((1800 - w) * 0.4);
+  // …but never so far that the three trees on the left (from ~48 units, grown) or the temple and pagoda on the right
+  // (to ~1500) are cut: on a tablet or a phone held upright all of them stay in the picture
+  // the squarer the screen, the more sky over the trees: they grow from a usual wide screen (16:10, the painting 0.56 as tall
+  // as wide) to 1.3× by about 4:3, so they reach up toward the title instead of leaving a wide gap under it; held upright
+  // (a tablet, a phone) there is more sky still, and they keep growing, in proportion, up to 1.8× — as far as the left
+  // tree can widen and still keep its leftmost twig in the picture
+  const ratio = box.height / box.width;
+  treeGrow = Math.min(1.3, Math.max(1, 1 + (ratio - 0.56) * 2.3)) + Math.min(0.5, Math.max(0, (ratio - 1) * 1.6));
+  // the left tree widens as it grows (its root at ~162, its leftmost twig ~88 units left of that): keep it in view
+  const treeL = Math.max(0, Math.round(161.7 - 87.7 * treeGrow) - 14);
+  let w = Math.round(1800 / zoom), x0 = Math.min(Math.round((1800 - w) * 0.4), 30, treeL);
+  w = Math.max(w, 1500 - x0);
   // a screen wider than the painting: it still spans the width (the hills reach both edges), and the empty sky at its
   // top is cut instead — up to 95 units (the main peak is at ~138), never into the hills; past that the view widens
   // past the painting's edges, where the river and the hills carry on (the wings, section 1)
   let top = Math.round(720 - w * box.height / box.width);
   if (top > 95) { top = 95; if (zoom === 1) { const ww = Math.round((720 - top) * box.width / box.height); x0 = Math.round((1800 - ww) / 2); w = ww; } }   // wider still: the wings (below) fill the sides
-  // the squarer the screen, the more sky over the trees: they grow from a usual wide screen (16:10, the painting 0.56 as tall
-  // as wide) to their full 1.3× by about 4:3, so they reach up toward the title instead of leaving a wide gap under it
-  treeGrow = Math.min(1.3, Math.max(1, 1 + (box.height / box.width - 0.56) * 2.3));
   if (top === skyTop && w === vw) return false;
   skyTop = top; vw = w; vx0 = x0; svg.setAttribute('viewBox', `${x0} ${top} ${w} ${720 - top}`);
   return true;
