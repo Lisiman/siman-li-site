@@ -49,6 +49,8 @@ export const WEB: Body = {
   // add each award's page as href to link it
   awards: [
     // each linked to its award page (checked Nov 2026)
+    { award: 'Awwwards Nominee', work: 'siman.li', year: 2026, href: 'https://www.awwwards.com/sites/siman-li-portfolio-website' },
+    { award: 'CSS Design Awards Nominee', work: 'siman.li', year: 2026, href: 'https://www.cssdesignawards.com/sites/siman-li/50969/' },
     { award: 'Webby People’s Voice Winner', work: 'Squarespace Collection: Jeff Koons', year: 2025, href: 'https://winners.webbyawards.com/2025/advertising-media-pr/pr-campaigns/best-b2b-campaign/327927/squarespace-collection-jeff-koons' },
     { award: 'Webby Honoree', work: 'jeffkoons.com', year: 2025, href: 'https://winners.webbyawards.com/2025/websites-and-mobile-sites/general-desktop-mobile-sites/architecture-art-design/327922/jeffkoonscom' },   // Siman worked on the site (not named on the page)
     { award: 'Webby People’s Voice Winner', work: 'Backstage with Adam Driver', year: 2024, href: 'https://winners.webbyawards.com/2024/video-film/branded-entertainment/viral-experimental-weird-branded/276817/backstage-with-adam-driver' },

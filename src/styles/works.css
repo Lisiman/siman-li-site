@@ -1,7 +1,7 @@
 /* ---------- the sheets: slide up over the sticky hero ---------- */
 .sheets { position: relative; z-index: 1; box-shadow: 0 -24px 60px rgba(0, 0, 0, .18); }
 .paper, .ink-room { background: var(--bg); color: var(--ink); }
-.about-room { position: relative; overflow: hidden; isolation: isolate; }   /* About: the opposite of Art (same palette as Web); holds the geese that rise when it is touched */
+.about-room { position: relative; overflow: clip; isolation: isolate; }   /* About: the opposite of Art (same palette as Web); holds the geese that rise when it is touched. clip, not hidden, so the awards ribbon inside can be sticky */
 .geese { position: absolute; pointer-events: none; overflow: visible; z-index: 3; }
 /* the geese that pass by on their own (Ferry.astro): one slow line across, right to left, climbing a little */
 .geese-pass { animation: geese-pass 24s linear forwards; }
@@ -272,3 +272,12 @@ html:not([data-view="img"]) .tidy { display: none; }
 /* About's title on a phone: just "Let’s say hi." on one line (the whole sentence still read out by screen readers) */
 @media (max-width: 760px) { .hi-lead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .hi-cap { text-transform: uppercase; } }   /* …standing alone, it starts with a capital: Let’s */
 
+/* ---------- the awards (Ferry.astro): in this room's colours, outlined ---------- */
+/* the Awwwards ribbon: on the left edge at the bottom of the room, level with the monogram in the other corner */
+.award-rail { position: absolute; z-index: 5; left: 0; bottom: calc(var(--pad-y) * 3 + 12px); }
+.award-ribbon { border: 1px solid var(--ink); border-left: 0; }   /* a hairline round it, open on the screen's edge */
+.award-ribbon a, .award-ribbon svg { display: block; }
+@media (max-width: 720px) { .award-ribbon svg { width: calc(53.08px * .8); height: auto; } }   /* on a phone, 80% of Awwwards' size */
+/* the CSS Design Awards monogram: the bottom-right corner, above the footer's rule, on the site's side margin */
+.award-seal { position: absolute; z-index: 5; right: var(--pad); bottom: calc(var(--pad-y) * 3 + 12px); display: block; }
+.award-seal svg { display: block; }

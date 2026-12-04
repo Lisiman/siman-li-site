@@ -1,5 +1,8 @@
 /* ---------- tokens ---------- */
 :root {
+  /* the page's own paper and ink, as the hero shows them (the sheets below set their own --bg/--ink): for things that must
+     stand out against a sheet, like the awards in the last room */
+  --page-bg: var(--bg); --page-ink: var(--ink);
   --bg: #F2EFE6; --ink: #1A1916; --mu: #6E6A62; --mid: #8C877D; --lt: #B3AEA2;
   /* every button's hover, across the site (and the game), changes at this one pace: quick off the mark, settling */
   --hover: .3s cubic-bezier(.2,.8,.2,1);
