@@ -15,6 +15,11 @@
 .scene-wrap { grid-row: 2 / 4; }
 .hero > * { grid-column: 1; }
 .bar { grid-row: 4; position: relative; z-index: 1; }
+/* the CSS Design Awards monogram (Hero.astro): a seal in the painting's bottom-right corner, as far from the bar's rule
+   as from the screen's edge: the site's side margin, so its right edge lines up with About in the nav. Placed in the
+   painting itself, so it sits right however tall the bar below grows (it wraps on a phone) */
+.award-seal { position: absolute; z-index: 1; right: var(--rail-edge); bottom: var(--rail-edge); display: block; }
+.award-seal svg { display: block; }
 .nav {
   padding: 0 var(--rail-edge); min-height: var(--rail); box-sizing: border-box;
   display: grid; grid-template-columns: auto 1fr; align-items: center;   /* the name on the left, the links on the right — on one line, however narrow */

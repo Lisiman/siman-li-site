@@ -273,11 +273,8 @@ html:not([data-view="img"]) .tidy { display: none; }
 @media (max-width: 760px) { .hi-lead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .hi-cap { text-transform: uppercase; } }   /* …standing alone, it starts with a capital: Let’s */
 
 /* ---------- the awards (Ferry.astro): in this room's colours, outlined ---------- */
-/* the Awwwards ribbon: on the left edge at the bottom of the room, level with the monogram in the other corner */
+/* the Awwwards ribbon: on the left edge at the bottom of the room */
 .award-rail { position: absolute; z-index: 5; left: 0; bottom: calc(var(--pad-y) * 3 + 12px); }
 .award-ribbon { border: 1px solid var(--ink); border-left: 0; }   /* a hairline round it, open on the screen's edge */
 .award-ribbon a, .award-ribbon svg { display: block; }
 @media (max-width: 720px) { .award-ribbon svg { width: calc(53.08px * .8); height: auto; } }   /* on a phone, 80% of Awwwards' size */
-/* the CSS Design Awards monogram: the bottom-right corner, above the footer's rule, on the site's side margin */
-.award-seal { position: absolute; z-index: 5; right: var(--pad); bottom: calc(var(--pad-y) * 3 + 12px); display: block; }
-.award-seal svg { display: block; }
